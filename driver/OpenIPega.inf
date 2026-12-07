@@ -1,0 +1,66 @@
+; OpenIPega.inf
+;
+; Driver de funcao para o dispositivo raiz Root\OpenIPega.
+; Cria um gamepad HID virtual via VHF (vhf.sys como filtro inferior).
+; NAO e um filtro de teclado e NAO suprime teclas. Nao instale sem ler o
+; README: o pacote precisa ser assinado e o teste deve ser feito em VM.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ProviderName%
+CatalogFile = OpenIPega.cat
+DriverVer   = 12/07/2026,0.2.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir          = 12
+OpenIPega_Inst.NT.Copy  = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+OpenIPega.sys = 1,,
+
+[Manufacturer]
+%ProviderName% = OpenIPega, NTamd64
+
+[OpenIPega.NTamd64]
+%DeviceDesc% = OpenIPega_Inst, Root\OpenIPega
+%DeviceDesc% = OpenIPega_Inst, Root\OPENIPEGA
+
+[OpenIPega_Inst.NT]
+CopyFiles = OpenIPega_Inst.NT.Copy
+
+[OpenIPega_Inst.NT.Copy]
+OpenIPega.sys
+
+[OpenIPega_Inst.NT.Services]
+AddService = OpenIPega, 0x00000002, OpenIPega_Service_Inst
+
+[OpenIPega_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\OpenIPega.sys
+
+[OpenIPega_Inst.NT.HW]
+AddReg = OpenIPega_Inst.NT.HW.AddReg
+
+[OpenIPega_Inst.NT.HW.AddReg]
+HKR,,"LowerFilters",0x00010000,"vhf"
+
+[OpenIPega_Inst.NT.Wdf]
+KmdfService = OpenIPega, OpenIPega_wdfsect
+
+[OpenIPega_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+ProviderName = "OpenIPega"
+DeviceDesc   = "OpenIPega virtual gamepad (iPega PG-9021)"
+ServiceDesc  = "OpenIPega HID source driver"
+DiskName     = "OpenIPega installation media"

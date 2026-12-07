@@ -1,0 +1,22 @@
+# Artefatos de compilacao
+*.obj
+*.exe
+*.sys
+*.cat
+driver/out/
+tools/out/
+
+# Pacotes/arquivos baixados localmente (WDK/SDK)
+tools/downloads/
+tools/wdk/
+tools/sdkcpp/
+
+# Saidas de diagnostico
+interfaces.txt
+*.log
+*.nativecodeanalysis.xml
+
+# Arquivos temporarios do editor/sistema
+.vs/
+*.user
+*.suo
