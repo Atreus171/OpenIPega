@@ -17,10 +17,33 @@ PG-9021 físico.
 | Catálogo | Gerado (`openipega.cat`), **não assinado** |
 | Instalador/removedor | Compilados; **não executados** |
 | Instalação no Windows | **Não realizada** (requer autorização e assinatura de teste) |
-| Validação com hardware | **Bloqueada**: PG-9021 não conectado |
+| Validação com hardware | Enumeração confirmada; captura de movimento pendente |
 | Validação em `joy.cpl`/DirectInput/Steam | Não realizada |
 | XInput | Não implementado (VHF sozinho não fornece XInput) |
 | Supressão de teclas | Não implementada nesta fase (por decisão de segurança) |
+
+## Primeira enumeração real do PG-9021
+
+Em 2026-12-08, com o controle conectado por Bluetooth, `probe.exe --all`
+confirmou:
+
+- VID `0x1949`, PID `0x0402`, produto `GamePad`, fabricante `ZhiXu Tech.`;
+- mesmo container com as coleções de teclado, Consumer Control, mouse e
+  gamepad;
+- coleção gamepad no índice `[17]`, Usage Page `0x01`, Usage `0x05`;
+- Report ID `7`, relatório de entrada de 11 bytes, acesso de leitura permitido;
+- coleção Consumer Control no índice `[15]`, Usage `0x0C:0x01`;
+- coleção teclado no índice `[14]` e mouse no índice `[16]`.
+
+O descritor real da coleção gamepad confirma os quatro eixos, hat e dois
+campos adicionais de 8 bits, mas os dois últimos aparecem como usages de
+vendor (`0xC5`/`0xC4`), não como Z/Rz. O decoder continua usando os bytes
+`[8]`/`[9]` conforme a referência do Joypad OS; ainda falta capturar relatórios
+movendo o controle para confirmar esses campos.
+
+As tentativas de captura da coleção gamepad ficaram sem linhas de relatório
+porque o controle estava parado durante a janela de captura. Isso não é
+considerado validação de valores. Nenhuma coleção de teclado foi capturada.
 
 ## Ambiente verificado
 
