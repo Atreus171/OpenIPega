@@ -45,6 +45,21 @@ As tentativas de captura da coleção gamepad ficaram sem linhas de relatório
 porque o controle estava parado durante a janela de captura. Isso não é
 considerado validação de valores. Nenhuma coleção de teclado foi capturada.
 
+Posteriormente, uma captura ativa da coleção `[17]` confirmou relatórios
+reais, sem registrar o arquivo bruto no repositório por conter identificadores
+do dispositivo:
+
+- relatórios sempre com `len=11` e `Report ID 7`;
+- quatro analógicos variaram de 0 a 255, com centro observado em 128;
+- hat produziu valores neutro `15` e direções `0`/`1`/`2`/`4`/`6`;
+- botões A, B, X, Y, LB, RB, Select, Start, L3 e R3 foram observados;
+- byte 8 variou como RT e byte 9 como LT, conforme o decoder;
+- os bytes finais e a ordem dos campos coincidem com a referência do
+  Joypad OS.
+
+Essa é a primeira validação real do formato gamepad do PG-9021. Ainda falta
+capturar explicitamente o relatório Consumer Control ao pressionar Home.
+
 ## Ambiente verificado
 
 - Windows x64; Visual Studio Build Tools 2022, `cl` 19.44.
