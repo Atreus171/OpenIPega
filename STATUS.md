@@ -57,8 +57,18 @@ do dispositivo:
 - os bytes finais e a ordem dos campos coincidem com a referência do
   Joypad OS.
 
-Essa é a primeira validação real do formato gamepad do PG-9021. Ainda falta
-capturar explicitamente o relatório Consumer Control ao pressionar Home.
+Essa foi a primeira validação real do formato gamepad do PG-9021.
+
+A captura seguinte confirmou também o Home:
+
+```
+len=3: 02 80 00  -> Home pressionado
+len=3: 02 00 00  -> Home solto
+```
+
+Isso confirma Report ID `2`, byte 1 bit `0x80`, e o comprimento real de três
+bytes. O decoder e o timeout de segurança de 300 ms correspondem a esse
+formato.
 
 ## Ambiente verificado
 
